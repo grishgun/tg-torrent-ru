@@ -1,0 +1,14 @@
+TG Torrent RU
+An independent Russian-language edition of transmission-telegram v2.3.0
+by pyed and contributors, distributed under Apache License 2.0.
+https://github.com/pyed/transmission-telegram
+
+The Go module name is retained for compatibility with the original code.
+Changes in this distribution include a Russian inline menu, torrent cards,
+configurable notifications, a pinned summary, per-torrent seeding targets,
+download presets, packaging, documentation and tests. The original license
+is reproduced in LICENSE. Dependency notices are in pack/licenses/.
+See pack/ for the components in the ARM64 release image.
+
+This project is maintained independently of the original project, Telegram,
+Transmission and MikroTik. Their names are used to describe compatibility.

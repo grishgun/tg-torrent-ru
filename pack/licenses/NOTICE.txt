@@ -1,0 +1,23 @@
+Transmission Telegram RU 2.3.0-ru4
+
+A community modification of pyed/transmission-telegram v2.3.0
+(https://github.com/pyed/transmission-telegram), licensed under Apache 2.0.
+Changes include the Russian inline menu, torrent cards, transfer controls,
+automatic seeding stop, download speed presets, notifications and tests.
+See transmission-telegram-Apache-2.0.txt for the license.
+
+The executable builds with Go 1.27.5 and uses go-humanize v1.1.0,
+go-telegram/bot v1.27.0 and pyed/transmission v1.0.0. The source also
+includes support for golang.org/x/sys v0.49.0. See the accompanying
+Go and dependency license notices. Go embeds time zone data from IANA
+(https://www.iana.org/time-zones).
+
+The client trust store /etc/ssl/certs/ca-certificates.crt comes verbatim
+from Alpine Linux ca-certificates-bundle 20261020-r0 (MPL-2.0 AND MIT).
+The public RouterOS archive includes only the PEM data from Alpine.
+See MPL-2.0 for the license and these sources for the exact PEM file,
+the upstream sources and build instructions:
+https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/aarch64/alpine-minirootfs-3.24.4-aarch64.tar.gz
+https://gitlab.alpinelinux.org/alpine/aports/-/tree/e78f5987166c6ffbe23f6472e2e8f040298fe2da/main/ca-certificates
+https://distfiles.alpinelinux.org/distfiles/v3.24/
+https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/

@@ -1,0 +1,30 @@
+name: tg-torrent-ru
+
+services:
+  bot:
+    build:
+      context: ./src
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      TT_BOT_TOKEN: "${TT_BOT_TOKEN:?Set TT_BOT_TOKEN in .env}"
+      TT_MASTERS: "${TT_MASTERS:?Set TT_MASTERS in .env}"
+      TT_STATE: /config/state.json
+      TR_URL: "${TR_URL:?Set TR_URL in .env}"
+      TR_AUTH: "${TR_AUTH:?Set TR_AUTH in .env}"
+      TZ: "${BOT_TZ:-UTC}"
+      HTTPS_PROXY: "${BOT_HTTPS_PROXY:-}"
+      NO_PROXY: "${BOT_NO_PROXY:-localhost,127.0.0.1,transmission}"
+    volumes:
+      - bot-state:/config
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+volumes:
+  bot-state:

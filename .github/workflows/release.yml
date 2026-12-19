@@ -1,0 +1,53 @@
+name: Publish v2.3.0-ru4
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: [v2.3.0-ru4]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-ru4
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'grishgun/tg-torrent-ru' &&
+      (github.ref == 'refs/tags/v2.3.0-ru4' ||
+       (github.ref == 'refs/heads/main' &&
+        (github.event_name == 'workflow_dispatch' ||
+         github.event.head_commit.message == 'Publish TG Torrent RU v2.3.0-ru4')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Build and verify
+        run: |
+          bash scripts/build.sh
+          cp demo/index.html dist/demo.html
+          (cd dist && sha256sum --check SHA256SUMS)
+      - name: Publish only this version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v2.3.0-ru4
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists. Leaving it unchanged."
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title 'TG Torrent RU · 2.3.0-ru4' --notes-file RELEASE.md dist/tg-ru4-ros.tar dist/SHA256SUMS dist/demo.html
